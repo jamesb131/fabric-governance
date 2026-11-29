@@ -4644,3 +4644,165 @@ The application is the vehicle.
 **Microsoft Fabric governance is the subject.**
 
 Begin with repository inspection, project documentation and technical feasibility validation.
+
+# 50. Project specification amendments
+
+The following amendments supersede any conflicting requirements or terminology in the preceding project specification.
+
+## 50.1 Data product catalogue — removed from initial scope
+
+A dedicated data product catalogue is explicitly out of scope for the initial product and conference demonstration.
+
+Do not include a data product catalogue as a required application module, navigation item, database entity family or implementation milestone.
+
+The project may revisit this functionality in the future if the core governance capabilities have been successfully implemented and sufficient development time remains.
+
+Do not prioritise data product catalogue functionality over the core technical governance capabilities.
+
+The following functionality remains in scope:
+
+- Source system registry.
+- Source system classification and ownership.
+- Direct, managed and protected source access strategies.
+- Managed Fabric connection registry.
+- Connection permissions and authentication compliance.
+- Selection of approved upstream Fabric workspaces and items.
+- Automated OneLake shortcut provisioning.
+- Appropriate underlying data access permissions.
+- Reporting workspace outbound access protection.
+- Governance of cross-workspace data access.
+
+Where a deployment requires an upstream data dependency, use a lightweight mechanism to reference the relevant Fabric workspace, item, table or folder.
+
+This may be implemented through a resource selector, registered resource reference or approved deployment configuration.
+
+Do not build a full data product catalogue merely to support shortcut provisioning.
+
+References elsewhere in this specification to data product publication, data product versioning, data product ownership, data product discovery and dedicated data product catalogue management should be treated as deferred future functionality.
+
+Update the application navigation, data model, implementation roadmap and feasibility backlog accordingly.
+
+## 50.2 Item-level access inventory — retained as a core requirement
+
+The item-level access inventory remains an essential component of the governance application.
+
+The developer considers item-level permissions a significant governance visibility gap, particularly in organisations that primarily govern access through workspace roles and Entra security groups.
+
+Provide a dedicated Item-Level Access page within the governance portal.
+
+Where supported by documented Fabric APIs, the application should identify:
+
+- Item-level permissions.
+- Principal types.
+- Individual user grants.
+- Security group grants.
+- Service principal grants.
+- Tenant-wide grants.
+- Reshare permissions.
+- Unexpected or unregistered access.
+- Approved exceptions to the standard workspace access model.
+
+The application should distinguish direct item-level permissions from inherited or effective permissions wherever reliable API evidence allows.
+
+Where the source of a permission cannot be established, report the uncertainty rather than incorrectly classifying it as a direct grant.
+
+The initial implementation should be read-only and focused on visibility, inventory and compliance.
+
+Automated item-level permission assignment and remediation are not required for the MVP.
+
+This capability should be prioritised ahead of optional workspace blueprints and any future data product catalogue functionality.
+
+## 50.3 Architectural terminology — Service Plane
+
+Replace all references to the Area Plane with the Service Plane.
+
+The proposed logical architectural boundaries are:
+
+### Control Plane
+
+Responsible for foundational platform configuration and governance, including:
+
+- Fabric capacities.
+- Tenant settings.
+- Domains.
+- Foundational identity configuration.
+- Supporting platform infrastructure.
+- Organisation-wide governance configuration.
+
+### Service Plane
+
+Responsible for provisioning and governing individual Fabric environments, including:
+
+- Workspace provisioning.
+- Workspace topology.
+- Capacity association.
+- Workspace role assignments.
+- Environment-specific security groups.
+- Workspace-specific policy configuration.
+- Approved connection access.
+- Connectivity configuration.
+- Git configuration.
+- Approved upstream dependencies and shortcuts where appropriate.
+
+### Data Plane
+
+Responsible for Fabric workload resources and analytical content, including:
+
+- Lakehouses.
+- Warehouses.
+- Notebooks.
+- Pipelines.
+- Semantic models.
+- Reports.
+- Other supported Fabric artifacts.
+
+These are logical architectural boundaries for this project, not official Microsoft Fabric architectural classifications.
+
+Avoid carrying over organisation-specific terminology from previous enterprise implementations.
+
+## 50.4 Asynchronous execution clarification
+
+Long-running provisioning and compliance operations should execute independently of the Rayfin application request lifecycle.
+
+The intended execution pattern is:
+
+1. An authenticated human initiates an authorised operation.
+2. The application validates the request and applicable approvals.
+3. The application records the initiating identity and creates a persistent operation record.
+4. The application submits the approved execution specification to a separate execution mechanism.
+5. The application returns control to the user without waiting for the complete deployment.
+6. The execution mechanism performs Terraform and API operations using dedicated automation identities.
+7. Execution status and results are made available to the application through a secure integration.
+8. The application presents the operation status, results and verification outcome.
+
+The user must not need to keep their browser open for execution to complete.
+
+Do not build a bespoke job scheduling or execution engine unless technical feasibility testing demonstrates that one is required.
+
+Prefer to reuse the existing capabilities of the selected execution platform, provisionally GitHub Actions.
+
+A simple execution status model is sufficient for the MVP:
+
+- Queued.
+- Running.
+- Verifying.
+- Completed.
+- Failed.
+
+More detailed step-level progress reporting, retries and partial failure handling may be introduced incrementally.
+
+The architectural requirement is separation of application interaction from long-running privileged execution, not the development of a comprehensive orchestration platform.
+
+The exact job submission, status retrieval and result writeback mechanisms remain subject to technical feasibility testing.
+
+## 50.5 Scope control
+
+The initial functional discovery phase is considered complete.
+
+Do not expand the product scope without an identifiable technical or governance benefit.
+
+Prioritise working implementations of native Microsoft Fabric governance capabilities over additional general-purpose application functionality.
+
+The application remains the demonstration vehicle.
+
+Microsoft Fabric governance remains the subject.
